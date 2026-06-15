@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>김서연 Portfolio</title>
+
+
+<style>
+
+/* =====================
+ 기본 설정
+===================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    scroll-behavior:smooth;
+}
+
+
+body{
+
+    font-family:
+    "Pretendard",
+    sans-serif;
+
+
+    background:
+
+    linear-gradient(
+    180deg,
+    #041525,
+    #07395f,
+    #0b7898
+    );
+
+
+    color:white;
+
+}
+
+
+h1,h2,h3,p{
+
+    color:white;
+
+}
+
+
+
+section{
+
+    padding:100px 10%;
+
+}
+
+
+.container{
+
+    max-width:1000px;
+
+    margin:auto;
+
+}
+
+
+.title{
+
+    text-align:center;
+
+    font-size:2.5rem;
+
+    margin-bottom:50px;
+
+}
+
+
+
+
+
+
+/* =====================
+ Hero
+===================== */
+
+
+.hero{
+
+
+    height:100vh;
+
+
+    display:flex;
+
+
+    justify-content:center;
+
+
+    align-items:center;
+
+
+    text-align:center;
+
+
+    position:relative;
+
+
+    overflow:hidden;
+
+
+}
+
+
+
+.hero h1{
+
+
+    font-size:5rem;
+
+
+    letter-spacing:8px;
+
+
+}
+
+
+
+.hero p{
+
+
+    margin-top:20px;
+
+
+}
+
+
+
+
+
+
+/* =====================
+ SVG 파도
+===================== */
+
+
+.wave{
+
+
+    position:absolute;
+
+
+    bottom:-10px;
+
+
+    width:200%;
+
+
+}
+
+
+
+.wave svg{
+
+
+    width:100%;
+
+
+    height:220px;
+
+
+}
+
+
+
+.wave path{
+
+
+    animation:
+
+    waveMove 12s linear infinite;
+
+
+}
+
+
+
+@keyframes waveMove{
+
+
+from{
+
+
+    transform:translateX(0);
+
+
+}
+
+
+
+to{
+
+
+    transform:translateX(-50%);
+
+
+}
+
+
+}
+
+
+
+
+
+
+
+
+/* =====================
+ 카드
+===================== */
+
+
+.card{
+
+
+    background:
+
+    rgba(255,255,255,.12);
+
+
+
+    border:
+
+    1px solid rgba(255,255,255,.2);
+
+
+
+    border-radius:25px;
+
+
+
+    padding:30px;
+
+
+
+    backdrop-filter:blur(15px);
+
+
+
+    transition:.4s;
+
+
+}
+
+
+
+.card:hover{
+
+
+    transform:translateY(-8px);
+
+
+}
+
+
+
+
+
+
+
+/* =====================
+ About Me
+===================== */
+
+
+.profile{
+
+
+    display:flex;
+
+
+    align-items:center;
+
+
+    gap:50px;
+
+
+}
+
+
+
+.profile-img{
+
+
+    width:190px;
+
+
+    height:190px;
+
+
+
+    border-radius:50%;
+
+
+
+    background:
+
+    linear-gradient(
+
+    135deg,
+
+    #a9eaff,
+
+    #075985
+
+    );
+
+
+
+    display:flex;
+
+
+    justify-content:center;
+
+
+    align-items:center;
+
+
+
+    font-size:70px;
+
+
+}
+
+
+
+
+
+.profile-info h2{
+
+
+    font-size:2.5rem;
+
+
+}
+
+
+
+
+.sub{
+
+
+    margin:15px 0 30px;
+
+
+}
+
+
+
+.info-grid{
+
+
+    display:grid;
+
+
+    grid-template-columns:repeat(3,1fr);
+
+
+    gap:20px;
+
+
+}
+
+
+
+
+
+
+
+/* =====================
+ Skills
+===================== */
+
+
+.skill{
+
+
+    margin-bottom:25px;
+
+
+}
+
+
+
+.bar{
+
+
+    height:8px;
+
+
+    background:
+
+    rgba(255,255,255,.25);
+
+
+
+    border-radius:20px;
+
+
+
+    margin-top:15px;
+
+
+}
+
+
+
+
+.fill{
+
+
+    height:100%;
+
+
+    background:white;
+
+
+}
+
+
+
+
+
+
+
+/* =====================
+ Grid
+===================== */
+
+
+.grid{
+
+
+    display:grid;
+
+
+    grid-template-columns:repeat(2,1fr);
+
+
+    gap:25px;
+
+
+}
+
+
+
+
+
+
+
+/* =====================
+ 등장 효과
+===================== */
+
+
+.hidden{
+
+
+    opacity:0;
+
+
+    transform:translateY(40px);
+
+
+    transition:1s;
+
+
+}
+
+
+
+.show{
+
+
+    opacity:1;
+
+
+    transform:none;
+
+
+}
+
+
+
+
+
+
+
+footer{
+
+
+    text-align:center;
+
+
+    padding:40px;
+
+
+}
+
+
+
+
+
+
+
+
+/* 모바일 */
+
+@media(max-width:700px){
+
+
+.hero h1{
+
+
+    font-size:3rem;
+
+
+}
+
+
+
+.profile{
+
+
+    flex-direction:column;
+
+
+    text-align:center;
+
+
+}
+
+
+
+.info-grid,
+
+
+.grid{
+
+
+    grid-template-columns:1fr;
+
+
+}
+
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+
+
+
+<!-- Hero -->
+
+
+<section class="hero">
+
+
+<div>
+
+
+<h1>
+
+김서연
+
+</h1>
+
+
+<p>
+
+Portfolio
+
+</p>
+
+
+</div>
+
+
+
+<div class="wave">
+
+
+<svg viewBox="0 0 1200 200">
+
+
+<path
+
+fill="rgba(255,255,255,.25)"
+
+
+d="
+
+M0 90
+
+C300 160
+
+600 20
+
+1200 90
+
+V200
+
+H0
+
+Z">
+
+
+</path>
+
+
+</svg>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- About Me -->
+
+
+<section class="hidden">
+
+
+<h2 class="title">
+
+About Me
+
+</h2>
+
+
+
+<div class="container profile">
+
+
+
+<div class="profile-img">
+
+🌊
+
+</div>
+
+
+
+
+<div class="profile-info">
+
+
+<h2>
+
+김서연
+
+</h2>
+
+
+<p class="sub">
+
+Student Portfolio
+
+</p>
+
+
+
+<div class="info-grid">
+
+
+
+<div class="card">
+
+<h3>
+
+관심 분야
+
+</h3>
+
+
+<br>
+
+
+<p>
+
+독서
+
+</p>
+
+
+</div>
+
+
+
+
+
+<div class="card">
+
+<h3>
+
+취미
+
+</h3>
+
+
+<br>
+
+
+<p>
+
+웹소설 읽기
+
+</p>
+
+
+</div>
+
+
+
+
+
+<div class="card">
+
+<h3>
+
+잘하는 것
+
+</h3>
+
+
+<br>
+
+
+<p>
+
+문서 정리하기
+
+</p>
+
+
+</div>
+
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- Skills -->
+
+
+<section class="hidden">
+
+
+<h2 class="title">
+
+My Skills
+
+</h2>
+
+
+
+
+<div class="container">
+
+
+<div class="card skill">
+
+
+<h3>
+
+문서 정리
+
+</h3>
+
+
+<div class="bar">
+
+<div class="fill" style="width:90%">
+
+</div>
+
+</div>
+
+
+</div>
+
+
+
+
+
+<div class="card skill">
+
+
+<h3>
+
+독서
+
+</h3>
+
+
+<div class="bar">
+
+
+<div class="fill" style="width:85%">
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- Favorites -->
+
+
+<section class="hidden">
+
+
+<h2 class="title">
+
+My Favorites
+
+</h2>
+
+
+
+<div class="container grid">
+
+
+
+<div class="card">
+
+<h3>
+
+📖 웹소설
+
+</h3>
+
+</div>
+
+
+
+
+<div class="card">
+
+<h3>
+
+☕ 커피
+
+</h3>
+
+</div>
+
+
+
+
+<div class="card">
+
+<h3>
+
+🛏 침대
+
+</h3>
+
+</div>
+
+
+
+
+<div class="card">
+
+<h3>
+
+🍰 디저트
+
+</h3>
+
+</div>
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- Dream -->
+
+
+<section class="hidden">
+
+
+<h2 class="title">
+
+My Dream
+
+</h2>
+
+
+
+<div class="container grid">
+
+
+
+<div class="card">
+
+
+<h3>
+
+Goal 01
+
+</h3>
+
+
+<br>
+
+
+<h2>
+
+무사히 대학 진학하기
+
+</h2>
+
+
+</div>
+
+
+
+
+<div class="card">
+
+
+<h3>
+
+Goal 02
+
+</h3>
+
+
+<br>
+
+
+<h2>
+
+책 내보기
+
+</h2>
+
+
+</div>
+
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<!-- 한마디 -->
+
+
+<section class="hidden">
+
+
+<h2 class="title">
+
+한마디
+
+</h2>
+
+
+
+<div class="container">
+
+
+<div class="card">
+
+
+<h2>
+
+기말고사가 망하지 않도록
+
+</h2>
+
+
+</div>
+
+
+</div>
+
+
+</section>
+
+
+
+
+
+
+
+
+
+<footer>
+
+© 2026 Kim Seoyeon Portfolio
+
+</footer>
+
+
+
+
+
+
+<script>
+
+
+// 스크롤 등장 애니메이션
+
+
+const items =
+
+document.querySelectorAll(".hidden");
+
+
+
+const observer =
+
+new IntersectionObserver(entries=>{
+
+
+entries.forEach(entry=>{
+
+
+if(entry.isIntersecting){
+
+
+entry.target.classList.add("show");
+
+
+}
+
+
+});
+
+
+});
+
+
+
+items.forEach(item=>{
+
+
+observer.observe(item);
+
+
+});
+
+
+</script>
+
+
+</body>
+</html>
